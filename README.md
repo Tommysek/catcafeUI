@@ -3,7 +3,6 @@
 [![Version](https://img.shields.io/badge/version-1.0.3-blue.svg)](https://github.com/Tommysek)
 [![FiveM](https://img.shields.io/badge/FiveM-Compatible-green.svg)](https://fivem.net)
 
-> **Note:** This script is in Czech language because the author is Czech! 🇨🇿
 
 ## 📋 Description
 
@@ -103,7 +102,3 @@ This project is open source. Feel free to modify and improve!
 - Built for UwU Cat Café in Los Santos
 - FiveM NUI technology
 - QBCore framework
-
----
-
-**Made with ❤️ by a Czech developer!** 🇨🇿
