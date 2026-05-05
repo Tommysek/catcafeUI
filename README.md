@@ -22,7 +22,7 @@ UwU Cat Café is an interactive tablet menu system for FiveM roleplay servers. P
 ## 🚀 Installation
 
 1. Download the resource
-2. Place it in your `resources/[assets]/` folder
+2. Place it in your `resources` folder
 3. Add to your `server.cfg`:
 ```cfg
 ensure catcafeUI
