@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UwU Cat Café — Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TABLET FRAME -->
+  <div class="tablet-frame">
+    <div class="tablet-header">
+      <span class="tablet-title">📱 UwU Café Menu</span>
+      <button class="tablet-close" id="closeBtn" onclick="window.closeMenu(); return false;" type="button" title="Zavřit (ESC)">&times;</button>
+    </div>
+    <div class="tablet-screen">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <div class="logo-text">
+          <span class="logo-name">UwU Cat Café</span>
+          <span class="logo-sub">Los Santos · FiveM</span>
+        </div>
+      </div>
+      <div class="header-info">
+        <span class="header-badge">🕐 Otevřeno 24/7</span>
+        <span class="header-badge">📍 Mirror Park</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-desc"><span class="accent">✦</span> Naše nabídka <span class="accent">✦</span></p>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- CUSTOMER INFO -->
+    <section class="section customer-section">
+      <div class="section-header">
+        <span class="section-icon">👤</span>
+        <h2 class="section-title">Vaše informace</h2>
+      </div>
+      <div class="customer-fields">
+        <div class="field-group">
+          <label for="customerName">Jméno / Přezdívka</label>
+          <input id="customerName" type="text" placeholder="např. Kočičí Miloš" maxlength="40" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label for="tableNumber">Stůl č.</label>
+          <input id="tableNumber" type="text" placeholder="např. 3 nebo Bar" maxlength="20" autocomplete="off" />
+        </div>
+        <div class="field-group field-group--full">
+          <label for="orderNote">Poznámka k objednávce <span class="optional">(volitelné)</span></label>
+          <input id="orderNote" type="text" placeholder="Alergeny, bez ledu, extra mléko..." maxlength="120" autocomplete="off" />
+        </div>
+      </div>
+    </section>
+
+    <!-- DRINKS -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-icon">☕</span>
+        <h2 class="section-title">Nápoje</h2>
+      </div>
+      <div class="menu-grid" id="drinksGrid">
+
+        <div class="menu-card" data-id="d1" data-name="Cat Coffee" data-price="200" data-category="Nápoje" data-emoji="☕">
+          <div class="card-emoji">☕</div>
+          <div class="card-body">
+            <div class="card-name">Cat Coffee</div>
+            <div class="card-desc">Káva, cukr</div>
+            <div class="card-footer">
+              <span class="card-price">$200</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="d2" data-name="Neko Latte" data-price="250" data-category="Nápoje" data-emoji="🥛">
+          <div class="card-emoji">🥛</div>
+          <div class="card-body">
+            <div class="card-name">Neko Latte</div>
+            <div class="card-desc">Káva, mléko, latte kočičí krém, cukr</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="d3" data-name="Mocha" data-price="250" data-category="Nápoje" data-emoji="🍵">
+          <div class="card-emoji">🍵</div>
+          <div class="card-body">
+            <div class="card-name">Mocha</div>
+            <div class="card-desc">Káva, čokoláda, cukr</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="d4" data-name="Bobatea" data-price="250" data-category="Nápoje" data-emoji="🍵">
+          <div class="card-emoji">🍵</div>
+          <div class="card-body">
+            <div class="card-name">Bobatea</div>
+            <div class="card-desc">Šálek, mléko, cukr</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="d5" data-name="Blueberry Bobatea" data-price="350" data-category="Nápoje" data-emoji="🍵">
+          <div class="card-emoji">🍵</div>
+          <div class="card-body">
+            <div class="card-name">Blueberry Bobatea</div>
+            <div class="card-desc">Bobule, mléko, borůvky, cukr</div>
+            <div class="card-footer">
+              <span class="card-price">$350</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="d6" data-name="Matcha Bobatea" data-price="350" data-category="Nápoje" data-emoji="🍵">
+          <div class="card-emoji">🍵</div>
+          <div class="card-body">
+            <div class="card-name">Matcha Bobatea</div>
+            <div class="card-desc">Bobule, mléko, matcha, cukr</div>
+            <div class="card-footer">
+              <span class="card-price">$350</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="d7" data-name="Orange Bobatea" data-price="350" data-category="Nápoje" data-emoji="🍵">
+          <div class="card-emoji">🍵</div>
+          <div class="card-body">
+            <div class="card-name">Orange Bobatea</div>
+            <div class="card-desc">Bobule, mléko, pomeranč, cukr</div>
+            <div class="card-footer">
+              <span class="card-price">$350</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="d8" data-name="Strawberry Bobatea" data-price="350" data-category="Nápoje" data-emoji="🍵">
+          <div class="card-emoji">🍵</div>
+          <div class="card-body">
+            <div class="card-name">Strawberry Bobatea</div>
+            <div class="card-desc">Bobule, mléko, jahoda, cukr</div>
+            <div class="card-footer">
+              <span class="card-price">$350</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MOCHI & SWEETS -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-icon">🍡</span>
+        <h2 class="section-title">Mochi & Sladkosti</h2>
+      </div>
+      <div class="menu-grid" id="mochiGrid">
+
+        <div class="menu-card" data-id="m1" data-name="Blueberry Mochi" data-price="250" data-category="Jídlo" data-emoji="🍡">
+          <div class="card-emoji">🍡</div>
+          <div class="card-body">
+            <div class="card-name">Blueberry Mochi</div>
+            <div class="card-desc">Čerstvá matcha, borůvky, mléko</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="m2" data-name="Matcha Mochi" data-price="250" data-category="Jídlo" data-emoji="🍡">
+          <div class="card-emoji">🍡</div>
+          <div class="card-body">
+            <div class="card-name">Matcha Mochi</div>
+            <div class="card-desc">Čerstvá matcha, jahoda, mléko</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="m3" data-name="Orange Mochi" data-price="250" data-category="Jídlo" data-emoji="🍡">
+          <div class="card-emoji">🍡</div>
+          <div class="card-body">
+            <div class="card-name">Orange Mochi</div>
+            <div class="card-desc">Cukr, mléko, pomeranč, mléko</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="m4" data-name="Strawberry Mochi" data-price="250" data-category="Jídlo" data-emoji="🍡">
+          <div class="card-emoji">🍡</div>
+          <div class="card-body">
+            <div class="card-name">Strawberry Mochi</div>
+            <div class="card-desc">Cukr, mléko, jahoda, mléko</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="m5" data-name="Neko Cookie" data-price="250" data-category="Jídlo" data-emoji="🍪">
+          <div class="card-emoji">🍪</div>
+          <div class="card-body">
+            <div class="card-name">Neko Cookie</div>
+            <div class="card-desc">Mouka, mléko, cukr</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="m6" data-name="Neko Donut" data-price="250" data-category="Jídlo" data-emoji="🍩">
+          <div class="card-emoji">🍩</div>
+          <div class="card-body">
+            <div class="card-name">Neko Donut</div>
+            <div class="card-desc">Mouka, mléko, cukr, lesní ovoce</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="m7" data-name="Cake" data-price="250" data-category="Jídlo" data-emoji="🍰">
+          <div class="card-emoji">🍰</div>
+          <div class="card-body">
+            <div class="card-name">Cake</div>
+            <div class="card-desc">Mouka, mléko, lesní ovoce, cukr</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="m8" data-name="Cake Pop" data-price="250" data-category="Jídlo" data-emoji="🍭">
+          <div class="card-emoji">🍭</div>
+          <div class="card-body">
+            <div class="card-name">Cake Pop</div>
+            <div class="card-desc">Mouka, mléko, cukr, čokoláda</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="m9" data-name="Pancake" data-price="250" data-category="Jídlo" data-emoji="🥞">
+          <div class="card-emoji">🥞</div>
+          <div class="card-body">
+            <div class="card-name">Pancake</div>
+            <div class="card-desc">Mouka, mléko, jahoda, borůvky</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOD -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-icon">🍱</span>
+        <h2 class="section-title">Jídlo</h2>
+      </div>
+      <div class="menu-grid" id="foodGrid">
+
+        <div class="menu-card" data-id="f1" data-name="Rice Ball" data-price="250" data-category="Jídlo" data-emoji="🍙">
+          <div class="card-emoji">🍙</div>
+          <div class="card-body">
+            <div class="card-name">Rice Ball</div>
+            <div class="card-desc">Rýže, nori, sůl</div>
+            <div class="card-footer">
+              <span class="card-price">$250</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="f2" data-name="Bento" data-price="500" data-category="Jídlo" data-emoji="🍱">
+          <div class="card-emoji">🍱</div>
+          <div class="card-body">
+            <div class="card-name">Bento</div>
+            <div class="card-desc">Rýže, nori, tofu, okurka, maso, jahoda</div>
+            <div class="card-footer">
+              <span class="card-price">$500</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="f3" data-name="Purrito" data-price="500" data-category="Jídlo" data-emoji="🌯">
+          <div class="card-emoji">🌯</div>
+          <div class="card-body">
+            <div class="card-name">Purrito</div>
+            <div class="card-desc">Rýže, tortilla, okurka, maso, sůl, cheddar</div>
+            <div class="card-footer">
+              <span class="card-price">$500</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="f4" data-name="Pizza" data-price="350" data-category="Jídlo" data-emoji="🍕">
+          <div class="card-emoji">🍕</div>
+          <div class="card-body">
+            <div class="card-name">Pizza</div>
+            <div class="card-desc">Mouka, mléko, cheddar, sůl</div>
+            <div class="card-footer">
+              <span class="card-price">$350</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOUPS & NOODLES -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-icon">🍜</span>
+        <h2 class="section-title">Polevky & Nudle</h2>
+      </div>
+      <div class="menu-grid" id="soupGrid">
+
+        <div class="menu-card" data-id="s1" data-name="Ramen" data-price="500" data-category="Jídlo" data-emoji="🍜">
+          <div class="card-emoji">🍜</div>
+          <div class="card-body">
+            <div class="card-name">Ramen</div>
+            <div class="card-desc">Nudle, okurka, sůl, maso, nori, vejce</div>
+            <div class="card-footer">
+              <span class="card-price">$500</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="s2" data-name="Noodle Bowl" data-price="200" data-category="Jídlo" data-emoji="🥣">
+          <div class="card-emoji">🥣</div>
+          <div class="card-body">
+            <div class="card-name">Noodle Bowl</div>
+            <div class="card-desc">Nudle, sůl</div>
+            <div class="card-footer">
+              <span class="card-price">$200</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card" data-id="s3" data-name="Miso" data-price="350" data-category="Jídlo" data-emoji="🍲">
+          <div class="card-emoji">🍲</div>
+          <div class="card-body">
+            <div class="card-name">Miso</div>
+            <div class="card-desc">Nori, tofu, okurka, sůl</div>
+            <div class="card-footer">
+              <span class="card-price">$350</span>
+              <div class="card-controls">
+                <button class="qty-btn minus" onclick="changeQty(this,-1)">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" onclick="changeQty(this,1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ORDER SUMMARY -->
+    <section class="section order-section" id="orderSection">
+      <div class="section-header">
+        <span class="section-icon">🛒</span>
+        <h2 class="section-title">Košík</h2>
+      </div>
+      <div class="order-empty" id="orderEmpty">
+        <span>Zatím nic v košíku 🐱</span>
+      </div>
+      <div class="order-list" id="orderList"></div>
+      <div class="order-total-row" id="orderTotalRow" style="display:none">
+        <span class="order-total-label">Celkem</span>
+        <span class="order-total-val" id="orderTotal">$0</span>
+      </div>
+      <button class="submit-btn" id="submitBtn" onclick="submitOrder()" disabled>
+        <span id="submitIcon">📨</span>
+        <span id="submitText">Odeslat objednávku obsluze</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- SUCCESS TOAST -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✅</span>
+    <span id="toastText">Objednávka odeslána!</span>
+  </div>
+
+</div><!-- /tablet-screen -->
+  </div><!-- /tablet-frame -->
+
+  <!-- STAFF PANEL - Outside tablet-frame for independent display -->
+  <div class="staff-panel" id="staffPanel" style="display: none;">
+    <div class="staff-header">
+      <span class="staff-title">📋 Zákazníci</span>
+      <button class="staff-close" id="staffCloseBtn" onclick="closeStaffPanel()" type="button">&times;</button>
+    </div>
+    <div class="staff-content">
+      <div class="staff-empty" id="staffEmpty">Žádné aktivní objednávky</div>
+      <div class="staff-orders" id="staffOrders"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
